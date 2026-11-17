@@ -33,6 +33,7 @@ import os
 import json
 import re
 import sys
+from pathlib import Path
 import urllib.error
 import urllib.request
 
@@ -264,8 +265,13 @@ def selftest(root):
     import shutil
     import tempfile
     tmp = tempfile.mkdtemp()
+    # 排除体量大且与校验无关的目录：--root 默认是仓库根，但用户可能从别处指过来，
+    # 全量 copytree 会在 .pnpm-store / node_modules 这类目录上撞超长路径而崩掉
+    # （蓝军复审时在有杂物的目录踩到过，退出码 1 却是「脚本崩了」而非「有不成立」）。
     shutil.copytree(root, os.path.join(tmp, "site"),
-                    ignore=shutil.ignore_patterns(".git"))
+                    ignore=shutil.ignore_patterns(
+                        ".git", "node_modules", ".pnpm-store", ".venv", "venv",
+                        "__pycache__", ".idea", ".vscode", "dist", "build"))
     site = os.path.join(tmp, "site")
     failed = 0
     for label, fname, old, new, expect in CASES:
@@ -299,7 +305,9 @@ def selftest(root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=".")
+    # 默认取脚本所在目录的父目录（即仓库根），这样在任何工作目录下执行
+    # `python tools/check-claims.py` 都指向同一个仓库，而不是「当前碰巧在哪」。
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
