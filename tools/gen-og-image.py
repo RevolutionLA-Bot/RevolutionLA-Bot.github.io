@@ -134,7 +134,7 @@ d.text((72, H - 46), "LOC · CHENGDU  31.23°N 104.07°E", font=font(MONO_R, 17)
 
 # 右侧含中文，Consolas 无中文字形 -> 中文用 HarmonyOS，URL 用 Consolas
 f_zh, f_mono = font(ZH_M, 18), font(MONO_R, 17)
-phrase, url = "LLM 部署 × 昇腾生态 × 开源插件", "revolutionla.github.io"
+phrase, url = "LLM 部署 × 昇腾生态 × 开源插件", "gitcode.com/LLLAAAAA"
 gap = 16
 wa = d.textlength(phrase, font=f_zh)
 wb = d.textlength(url, font=f_mono)
