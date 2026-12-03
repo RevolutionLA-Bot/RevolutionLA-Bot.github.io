@@ -1,15 +1,15 @@
-# RevolutionLA.github.io · 刘昂的个人主页
+# RevolutionLA-Bot.github.io · 刘昂的个人主页
 
-> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/RevolutionLA.github.io) 与 [GitHub](https://github.com/RevolutionLA-Bot/RevolutionLA.github.io)，两边内容保持一致，欢迎在任一平台提 Issue / PR。
+> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/RevolutionLA-Bot.github.io) 与 [GitHub](https://github.com/RevolutionLA-Bot/RevolutionLA-Bot.github.io)，两边内容保持一致，欢迎在任一平台提 Issue / PR。
 
 一个不依赖任何框架、不引入任何构建步骤的单页站点：`index.html` + 一份 CSS + 一份 JS，
 外加两张图。打开就是成品，改一行就是改一处，没有 `npm install` 这一步。
 
-> 名字里的 `.github.io` 是历史遗留：它原本托管在 GitHub Pages。GitHub 账号停用后
-> 站点随之 404，代码迁到了 GitCode。仓库名保留是为了不打断已经散落在各处的旧链接，
-> **站点本身现在与任何特定域名无关**（见下面「地址策略」）。
+> 2026-12-04 起仓库随新账号改名为 `RevolutionLA-Bot.github.io`，站点重新托管在 GitHub Pages：
+> **<https://revolutionla-bot.github.io/>**；GitCode 上的同名仓库同步维护。
+> 旧地址 `revolutionla.github.io` 已失效。**站点本身仍与任何特定域名无关**（见下面「地址策略」）。
 
-- **线上地址**：暂无。站点尚未重新托管，见 [已知状态](#已知状态)。
+- **线上地址**：<https://revolutionla-bot.github.io/>（GitHub Pages）。
 - **许可**：MIT，见 [LICENSE](LICENSE)。
 - **主要入口**：<https://gitcode.com/LLLAAAAA>（GitCode 主页，仓库总览）
 
@@ -88,7 +88,7 @@ GitCode 上实测为 0–2）；GitCode 是单页应用，对**任意**路径—
 
 | 事项 | 状态 |
 |:---|:---|
-| 站点托管 | **未托管**。GitCode Pages 未见对个人账号开放，需另选静态托管；页面已做成换域名零改动 |
+| 站点托管 | **GitHub Pages**：<https://revolutionla-bot.github.io/>（2026-12-04 仓库改名为 `RevolutionLA-Bot.github.io` 后自动开启）；页面仍是换域名零改动 |
 | OG 分享图 | `assets/img/og-image.png` 内嵌文字仍是旧域名。重绘脚本已改好，需在装有 HarmonyOS Sans SC 的机器上跑 `python tools/gen-og-image.py` 重新出图 |
 | 项目清单 | 11 个自有项目，与 GitCode 账号下的仓库一一对应；`cann-ops-competitions` 是上游 fork，不计入 |
 
