@@ -1,5 +1,7 @@
 # RevolutionLA.github.io · 刘昂的个人主页
 
+> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/RevolutionLA.github.io) 与 [GitHub](https://github.com/RevolutionLA-Bot/RevolutionLA.github.io)，两边内容保持一致，欢迎在任一平台提 Issue / PR。
+
 一个不依赖任何框架、不引入任何构建步骤的单页站点：`index.html` + 一份 CSS + 一份 JS，
 外加两张图。打开就是成品，改一行就是改一处，没有 `npm install` 这一步。
 
