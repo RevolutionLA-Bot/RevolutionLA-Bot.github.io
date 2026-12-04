@@ -5,9 +5,8 @@
 一个不依赖任何框架、不引入任何构建步骤的单页站点：`index.html` + 一份 CSS + 一份 JS，
 外加两张图。打开就是成品，改一行就是改一处，没有 `npm install` 这一步。
 
-> 2026-12-04 起仓库随新账号改名为 `RevolutionLA-Bot.github.io`，站点重新托管在 GitHub Pages：
-> **<https://revolutionla-bot.github.io/>**；GitCode 上的同名仓库同步维护。
-> 旧地址 `revolutionla.github.io` 已失效。**站点本身仍与任何特定域名无关**（见下面「地址策略」）。
+> 站点托管在 GitHub Pages：**<https://revolutionla-bot.github.io/>**；仓库在 GitHub 与 GitCode 同步维护。
+> **站点本身与任何特定域名无关**（见下面「地址策略」）。
 
 - **线上地址**：<https://revolutionla-bot.github.io/>（GitHub Pages）。
 - **许可**：MIT，见 [LICENSE](LICENSE)。
@@ -74,13 +73,9 @@ python tools/check-claims.py --selftest # 注入 11 种错误，断言脚本能�
 注入真实可能发生的漂移（数量改错、名次乱序、JSON-LD 与卡片错位、旧域名复活……），
 断言脚本确实报得出来；漏报即视为脚本自身的缺陷。
 
-### 为什么不再抓 GitHub 页面数 star
+### 为什么校验器不抓网页数 star
 
-上一版校验器的主力是抓 `github.com/<owner>/<repo>` 的 HTML 数 star 徽章。迁到 GitCode
-后这条链路的三个前提同时消失：页面上的 ★ 数字已全部移除（它们来自已注销账号，在
-GitCode 上实测为 0–2）；GitCode 是单页应用，对**任意**路径——包括不存在的仓库——
-都返回 200，状态码不携带信息；GitCode API v5 要求 `private-token`，而「以游客身份、
-不带凭据」是这条校验的铁律（带凭据会把私有仓库也判成可达）。
+页面不展示 ★ 数字：不同平台的计数口径不同，而且 GitCode 是单页应用，对任意路径都返回 200，状态码不携带信息；其 API 又要求带令牌，而「以游客身份、不带凭据」是这条校验的铁律。所以校验目标换成「页面自己说的话彼此是否一致」，这一类断言全部可以离线判定。
 
 结论不是「换个域名继续抓」，而是这类断言在新平台上无法成立，应当改判别的对象。
 
