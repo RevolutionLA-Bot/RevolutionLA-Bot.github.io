@@ -40,6 +40,8 @@ import urllib.request
 SITE_ROOT = None            # 站点尚未重新托管；设置后才会做「线上地址」相关断言
 OWNER = "LLLAAAAA"
 REPO_HOST = "gitcode.com"
+CARD_HOST = "github.com"   # 2026-12-04 起页面卡片指向 GitHub（主），GitCode 作为同步镜像写在 sameAs 里
+CARD_OWNER = "RevolutionLA-Bot"
 EXPECTED_PROJECTS = 11      # 主打 1 + 其余 10
 NPM_PACKAGE = "dsh-dream-skin"
 
@@ -92,8 +94,8 @@ def check_static(root):
     if ranks != list(range(1, len(cards) + 1)):
         bad("名次徽章不是 1..%d 的连续序列：%s" % (len(cards), ranks))
 
-    # 3) 每张卡片的地址必须落在自己的 GitCode 账号下
-    prefix = "https://%s/%s/" % (REPO_HOST, OWNER)
+    # 3) 每张卡片的地址必须落在自己的 GitHub 账号下（GitCode 镜像地址写在 JSON-LD 的 sameAs 里）
+    prefix = "https://%s/%s/" % (CARD_HOST, CARD_OWNER)
     for href, _, rank, _, name in cards:
         if not href.startswith(prefix):
             bad("卡片 #%s（%s）指向了账号之外的地址：%s" % (rank, name, href))
@@ -152,6 +154,9 @@ def check_static(root):
             url = it.get("item", {}).get("url", "")
             if url and not url.startswith(prefix):
                 bad("ItemList 第 %s 条的 url 不在账号下：%s" % (it.get("position"), url))
+            same = it.get("item", {}).get("sameAs", "")
+            if same and not same.startswith("https://%s/%s/" % (REPO_HOST, OWNER)):
+                bad("ItemList 第 %s 条的 sameAs（GitCode 镜像）不在账号下：%s" % (it.get("position"), same))
 
     # 6) 正文里写的数字必须等于实际情况（正文和清单是两处独立维护，最容易漂）
     n = len(cards)
@@ -161,7 +166,7 @@ def check_static(root):
         bad("筛选状态栏没有写「全部 %d 个」" % len(rest))
 
     # 7) 已注销的域名 / 账号不许回来
-    for dead in ("revolutionla.github.io", "github.com/RevolutionLA", "github.com/LLLAAAAA"):
+    for dead in ("revolutionla.github.io", "github.com/RevolutionLA/", "github.com/LLLAAAAA"):
         if dead in s:
             bad("页面仍引用已失效地址：%s" % dead)
 
@@ -244,14 +249,14 @@ def check_live(root, s):
 CASES = [
     ("卡片数量漂移", "index.html", '以下 11 个项目', '以下 42 个项目', "正文没有写"),
     ("名次徽章乱序", "index.html", '<i class="pc-rank">05</i>', '<i class="pc-rank">09</i>', "名次徽章"),
-    ("卡片指向账号外", "index.html", 'href="https://gitcode.com/LLLAAAAA/MPMV"',
+    ("卡片指向账号外", "index.html", 'href="https://github.com/RevolutionLA-Bot/MPMV"',
      'href="https://github.com/someone/MPMV"', "账号之外"),
     ("筛选计数漂移", "index.html", '工具 <b>02</b>', '工具 <b>07</b>', "筛选 chip"),
     ("chip 匹配不到卡片", "index.html", 'data-filter="tool"', 'data-filter="gaming"', "data-cat=tool"),
     ("ItemList 条目缺失", "index.html", '"position": 11,', '"position": 12,', "position 不是"),
     ("ItemList 名字对不上", "index.html", '"name": "PowerToggle"', '"name": "PowerSwitch"', "同位置卡片叫"),
     ("JSON-LD 语法损坏", "index.html", '"numberOfItems": 11,', 'numberOfItems: 11,', "JSON-LD 解析失败"),
-    ("旧域名复活", "index.html", 'href="https://gitcode.com/LLLAAAAA/shijing"',
+    ("旧域名复活", "index.html", 'href="https://github.com/RevolutionLA-Bot/shijing"',
      'href="https://revolutionla.github.io/shijing"', "已失效地址"),
     ("og:image 指向不存在的文件", "index.html", 'content="assets/img/og-image.png"',
      'content="assets/img/nope.png"', "仓库里没有这个文件"),
