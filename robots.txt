@@ -3,7 +3,4 @@
 User-agent: *
 Allow: /
 
-# 站点尚未重新托管，因此暂不声明 Sitemap：
-# 指向已 404 的域名比不声明更糟（会让抓取器反复去撞一批死地址）。
-# 重新托管后，在这里补一行：
-#   Sitemap: https://<你的域名>/sitemap.xml
+Sitemap: https://revolutionla-bot.github.io/sitemap.xml

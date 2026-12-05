@@ -18,13 +18,11 @@
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="刘昂 (RevolutionLA) · AI 领域的探索者与技术极客" />
   <meta property="og:description" content="出身西北工业大学，历任华为技术有限公司研发工程师。深耕人工智能、大模型、软硬一体化与云架构。我看到的不是技术，而是可能性。" />
-  <!-- TODO(hosting) og:url / og:image 需要绝对地址。站点尚未重新托管，此处暂不填死域名，
-       托管后把下面两处换成真实地址即可（og:image 暂用相对路径，不指向任何不存在的域名）。
-       同批要补的还有 robots.txt 的 Sitemap 行与一份新的 sitemap.xml。 -->
+  <meta property="og:url" content="https://revolutionla-bot.github.io/" />
   <meta property="og:site_name" content="RevolutionLA · 刘昂" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:image" content="assets/img/og-image.png" />
-  <meta property="og:image:secure_url" content="assets/img/og-image.png" />
+  <meta property="og:image" content="https://revolutionla-bot.github.io/assets/img/og-image.png" />
+  <meta property="og:image:secure_url" content="https://revolutionla-bot.github.io/assets/img/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
@@ -36,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="刘昂 (RevolutionLA) · AI 技术探索者" />
   <meta name="twitter:description" content="出身西北工业大学，曾任华为研发。深耕 AI、大模型、软硬一体与云架构。我看到的不是技术，而是可能性。" />
-  <meta name="twitter:image" content="assets/img/og-image.png" />
+  <meta name="twitter:image" content="https://revolutionla-bot.github.io/assets/img/og-image.png" />
   <meta name="twitter:image:alt" content="刘昂 / RevolutionLA — 我看到的不是技术，而是可能性。" />
 
   <!-- 主题与图标 -->
@@ -50,11 +48,13 @@
        Noto Sans SC（正文）+ Instrument Serif（人味斜体）。
        以 media=print 挂载，加载完再切回 all：字体拿不到时页面照常渲染，
        而不是等一个境内长期不稳的同步请求。 -->
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
   </noscript>
 
   <!-- 样式 -->
@@ -427,11 +427,11 @@
 
       <div class="about-side">
         <div class="panel spec-panel">
-          <div class="panel-head mono"><span class="ph-title">SPEC SHEET</span><span class="ph-live"><i class="led"></i> REV 2026.10</span></div>
+          <div class="panel-head mono"><span class="ph-title">SPEC SHEET</span><span class="ph-live"><i class="led"></i> OPEN SOURCE · 18</span></div>
           <dl class="data-grid">
             <div><dt class="mono">所在</dt><dd>成都 · 中国</dd></div>
             <div><dt class="mono">学府</dt><dd>西北工业大学</dd></div>
-            <div><dt class="mono">征程</dt><dd>华为 · 研发</dd></div>
+            <div><dt class="mono">征程</dt><dd>华为六年 · 现独立研发</dd></div>
             <div><dt class="mono">领域</dt><dd>AI · 硬件 · 云</dd></div>
             <div><dt class="mono">状态</dt><dd><i class="led led-on"></i> 持续探索中</dd></div>
           </dl>
@@ -527,7 +527,7 @@
         <span class="sec-kicker mono">WORK · 项目</span>
         <h2 class="sec-title">代表作品</h2>
       </div>
-      <p class="sec-note">把想法做成能跑的东西。以下 11 个项目全部由我本人开发与维护，按投入与影响排序；排在第一的那一个，恰好也是我最重视的，所以给它单开了一块主打面板。想只看某一类，用下面的分类开关。所有条目都指向 GitCode 上的真实仓库，点进去就能看到源码与提交记录 —— 这里不放无法核验的数字。</p>
+      <p class="sec-note">把想法做成能跑的东西。以下 11 个项目全部由我本人开发与维护，排在第一的那个，是我投入最多、也被最多人使用的一个。想只看某一类，用下面的分类开关。</p>
     </div>
 
     <!-- ===== 01 · 主打：常驻最上方，不参与筛选 ===== -->
@@ -598,7 +598,7 @@
           <span class="pc-art" aria-hidden="true"><svg viewBox="0 0 48 32"><use href="#i-review"/></svg></span>
           <span class="pc-status mono"><i class="pc-rank">06</i>● Agent Skill</span>
           <h4 class="pc-name">adversarial-review</h4>
-          <p class="pc-desc">三方对抗式代码评审 Agent Skill——蓝军（敌意审查）→ 第三方（独立审计）→ 中立裁定，给 AI coding agent 的结构化对抗评审闭环。这个页面本身也过了它一轮。</p>
+          <p class="pc-desc">三方对抗式代码评审 Agent Skill——蓝军（敌意审查）→ 第三方（独立审计）→ 中立裁定，给 AI coding agent 的结构化对抗评审闭环。</p>
           <span class="pc-meta mono"><i>AGENT SKILL</i><i>CODE REVIEW</i></span>
           <span class="pc-link mono">github.com/RevolutionLA-Bot/adversarial-review <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -699,7 +699,7 @@
       <article class="sig-card">
         <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 48 32"><use href="#i-cat"/></svg></span>
         <h3>我的猫，干杯</h3>
-        <p>技术之外的世界住着一位柔软的伙伴——黑猫「干杯」。它最近不在成都，但我知道，它正在某处注视着我写的每一行。</p>
+        <p>技术之外的世界住着一位柔软的伙伴——黑猫「干杯」。</p>
       </article>
       <article class="sig-card">
         <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 48 32"><use href="#i-globe"/></svg></span>

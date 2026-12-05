@@ -651,13 +651,20 @@
     if (!strip) return;
     var cards = [].slice.call(strip.querySelectorAll('.stack-card'));
 
-    /* 电平表：进入视口后按通道给出不同的静态高度，再叠一点抖动 */
+    /* 电平表：进入视口后按通道给出不同的包络形状（AI 饱满拱形 / HW 平稳低频 / SW 双峰），再叠一点抖动 */
     var LEVELS = [0.92, 0.84, 0.78, 0.66];
+    var SHAPES = [
+      function (t) { return 0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, t * 1.2 + 0.04)); },
+      function (t) { return 0.7 + 0.12 * Math.sin(t * Math.PI * 2); },
+      function (t) { return 0.45 + 0.55 * Math.abs(Math.sin(t * Math.PI * 2.2)); },
+      function (t) { return 1 - Math.abs(t - 0.5) * 1.1; }
+    ];
     function setLevels(card, level, jitter) {
+      var shape = SHAPES[cards.indexOf(card) % SHAPES.length];
       var bars = card.querySelectorAll('.meter i');
       [].forEach.call(bars, function (bar, i) {
         var n = bars.length;
-        var edge = 1 - Math.abs((i / (n - 1)) - 0.5) * 1.1;
+        var edge = Math.max(0.12, shape(i / (n - 1)));
         var v = level * (0.42 + edge * 0.58);
         if (jitter) v *= 0.82 + Math.random() * 0.34;
         bar.style.height = Math.max(12, Math.min(100, v * 100)).toFixed(0) + '%';

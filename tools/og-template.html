@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>OG · 刘昂 / RevolutionLA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#06080c; --ink:#e6ecf4; --dim:#9aa7b8; --faint:#8290a2; --signal:#34f0a0; --amber:#f2b24c; --line:rgba(148,168,190,.14); }
+  html,body { margin:0; width:1200px; height:630px; overflow:hidden; background:var(--bg); }
+  body { position:relative; color:var(--ink); font-family:'Archivo','Noto Sans SC',sans-serif; -webkit-font-smoothing:antialiased; }
+  .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(148,168,190,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,168,190,.055) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 85%); }
+  .glow { position:absolute; width:900px; height:600px; left:-200px; top:-200px; background:radial-gradient(closest-side,rgba(52,240,160,.10),transparent 70%); }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  .top { position:absolute; left:72px; right:72px; top:56px; display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono',monospace; font-size:15px; letter-spacing:.12em; color:var(--faint); }
+  .brand { color:var(--ink); font-weight:700; letter-spacing:.04em; font-size:20px; }
+  .brand i { color:var(--signal); font-style:normal; }
+  .rule { position:absolute; left:72px; right:72px; top:100px; height:1px; background:var(--line); }
+  .name { position:absolute; left:72px; top:150px; display:flex; align-items:baseline; gap:26px; }
+  .name .cn { font-family:'Noto Sans SC',sans-serif; font-weight:900; font-size:150px; line-height:1; letter-spacing:.02em; }
+  .name .en { font-size:86px; font-weight:700; font-stretch:112%; letter-spacing:-.01em; color:var(--ink); }
+  .name .en i { font-style:normal; color:var(--signal); margin-right:6px; }
+  .tag { position:absolute; left:76px; top:340px; font-family:'Noto Sans SC',sans-serif; font-weight:500; font-size:34px; color:var(--dim); letter-spacing:.02em; }
+  .tag b { color:var(--amber); font-weight:700; }
+  .sub { position:absolute; left:76px; top:396px; font-family:'JetBrains Mono',monospace; font-size:16px; letter-spacing:.14em; color:var(--faint); }
+  .wave { position:absolute; left:0; right:0; top:430px; width:1200px; height:110px; }
+  .bottom { position:absolute; left:72px; right:72px; bottom:40px; display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:16px; letter-spacing:.06em; color:var(--faint); }
+  .bottom b { color:var(--ink); font-weight:500; }
+  .bottom .sig { color:var(--signal); }
+</style>
+</head>
+<body>
+  <div class="grid"></div><div class="glow"></div>
+  <div class="top"><span class="brand"><i>&gt;_</i> RevolutionLA</span><span>SIGNAL INBOUND · AI EXPLORER</span></div>
+  <div class="rule"></div>
+  <div class="name"><span class="cn">刘昂</span><span class="en"><i>/</i>RevolutionLA</span></div>
+  <div class="tag">我看到的不是技术，而是<b>可能性</b>。</div>
+  <div class="sub">HARDWARE · SOFTWARE · AI · CLOUD — 同一种语言</div>
+  <svg class="wave" viewBox="0 0 1200 110" fill="none" aria-hidden="true">
+    <defs><filter id="g" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M0 62 C80 62 120 60 180 58 L200 58 L215 34 L232 86 L250 30 L268 84 L286 40 L302 72 L318 58 L340 56 C420 50 480 48 560 50 L600 52 L616 28 L634 80 L652 34 L670 76 L688 46 L704 66 L722 58 C800 50 860 46 940 50 C1040 55 1120 54 1200 52" stroke="#34f0a0" stroke-width="2.2" filter="url(#g)"/>
+    <path d="M0 70 C160 72 300 68 480 66 C640 64 800 70 960 66 C1080 63 1140 64 1200 64" stroke="rgba(52,240,160,.25)" stroke-width="1"/>
+  </svg>
+  <div class="bottom"><span>LOC · CHENGDU &nbsp;30.57°N 104.07°E</span><span><b>github.com/RevolutionLA-Bot</b> &nbsp;·&nbsp; <span class="sig">gitcode.com/LLLAAAAA</span></span></div>
+</body>
+</html>
