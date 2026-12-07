@@ -76,6 +76,13 @@ def check_static(root):
     path = root + "/index.html"
     s = open(path, encoding="utf-8").read()
 
+    # 0) 旧账号 star 数字不许回来（蓝军 #6）：页面上一度留着 8 处「N★」，
+    #    数字来自已注销的 GitHub 账号，与当前仓库无关。注释说"已移除"不算检查。
+    stars = re.findall(r'[0-9][0-9,]*★', s)
+    if stars:
+        bad("页面仍有 %d 处手写 star 数字（%s）—— 来自已注销账号，无法核验"
+            % (len(stars), "、".join(stars[:5])))
+
     # 1) 卡片清单
     cards = re.findall(
         r'<a class="project-card" href="([^"]+)"([^>]*)>\s*'
@@ -258,7 +265,12 @@ CASES = [
     ("JSON-LD 语法损坏", "index.html", '"numberOfItems": 11,', 'numberOfItems: 11,', "JSON-LD 解析失败"),
     ("旧域名复活", "index.html", 'href="https://github.com/RevolutionLA-Bot/shijing"',
      'href="https://revolutionla.github.io/shijing"', "已失效地址"),
-    ("og:image 指向不存在的文件", "index.html", 'content="assets/img/og-image.png"',
+    ("旧星标数字复活", "index.html",
+     '<span class="pc-status mono"><i class="pc-rank">01</i>● 开源插件</span>',
+     '<span class="pc-status mono"><i class="pc-rank">01</i>● 开源插件 · 250★</span>',
+     "手写 star"),
+    ("og:image 指向不存在的文件", "index.html",
+     'content="https://revolutionla-bot.github.io/assets/img/og-image.png"',
      'content="assets/img/nope.png"', "仓库里没有这个文件"),
     ("锚点断链", "index.html", '<li><a href="#journey">TRACE</a></li>',
      '<li><a href="#trombone">TRACE</a></li>', "没有这个 id"),
